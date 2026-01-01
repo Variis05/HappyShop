@@ -11,7 +11,7 @@ class CustomerModelTest {
 
     @Test
     void makeOrganizedTrolley() {
-        CustomerModelTest cm = new CustomerModelTest();
+        CustomerModel cm = new CustomerModel();
         Product p = new Product("0001", "TV", "0001.jpg", 12.01, 100);
         cm.setTheProduct(p);
         cm.makeOrganizedTrolley();
@@ -20,6 +20,5 @@ class CustomerModelTest {
         ArrayList<Product> tro = cm.getTrolley();
         assertEquals(1, tro.size());
         assertEquals(3, tro.get(0).getOrderedQuantity());
-
     }
 }

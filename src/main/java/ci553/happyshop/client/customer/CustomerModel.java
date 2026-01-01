@@ -198,7 +198,7 @@ public class CustomerModel {
 
     //for test only
     public ArrayList<Product> getTrolley() {return trolley;}
-    public void setTheProduct (Product theProduct) {
+    public void setTheProduct(Product theProduct) {
         this.theProduct = theProduct;
     }
 }
