@@ -86,6 +86,7 @@ public class CustomerModel {
     /**
      * group objects in trolley with duplicate items
      * increases quantity of item instead of adding duplicates
+     * sorts items in trolley by product ID
      */
     void makeOrganizedTrolley (){
         for(Product p: trolley){
