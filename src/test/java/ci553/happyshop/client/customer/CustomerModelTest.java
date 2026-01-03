@@ -9,6 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CustomerModelTest {
 
+    /**
+     * tests organized trolley merges duplicate items correctly
+     */
     @Test
     void makeOrganizedTrolley() {
         CustomerModel cm = new CustomerModel();

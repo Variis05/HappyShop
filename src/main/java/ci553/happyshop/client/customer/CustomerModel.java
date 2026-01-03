@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -68,7 +69,7 @@ public class CustomerModel {
             // trolley.add(theProduct) — Product is appended to the end of the trolley.
             // To keep the trolley organized, add code here or call a method that:
             //TODO
-            // 1. Merges items with the same product ID (combining their quantities).
+            // 1. Merges items with the same product ID (combining their quantities). done
             // 2. Sorts the products in the trolley by product ID.
             //trolley.add(theProduct);
             makeOrganizedTrolley();
@@ -95,6 +96,7 @@ public class CustomerModel {
         }
         Product pNew = new Product(theProduct.getProductId(), theProduct.getProductDescription(), theProduct.getProductImageName(), theProduct.getUnitPrice(), theProduct.getStockQuantity());
         trolley.add(pNew);
+        Collections.sort(trolley);
     }
 
 

@@ -1,0 +1,14 @@
+Order ID: 3 
+State: Collected
+OrderedDateTime: 2026-01-03 15:12:19 
+ProgressingDateTime: 2026-01-03 15:12:30
+CollectedDateTime: 2026-01-03 15:12:52
+Items:
+ 0001    40 inch TV         ( 2) £ 538.00
+ 0002    DAB Radio          ( 1) £  29.99
+ 0004    Watch              ( 2) £  59.98
+ 0009    USB3 drive         ( 6) £  53.94
+ 0011    USB5 drive         ( 1) £  10.99
+--------------------------------------------
+ Total                               £ 692.90
+
