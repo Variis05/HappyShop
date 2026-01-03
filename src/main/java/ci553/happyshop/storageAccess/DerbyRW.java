@@ -69,6 +69,30 @@ public class DerbyRW implements DatabaseRW {
         return product;
     }
 
+    //search by product name, return a product of null
+    /*public Product searchByProductName(String proName) throws SQLException {
+        Product product = null;
+        String query = "SELECT * FROM ProductTable WHERE productName = ?";
+
+        try (Connection conn = DriverManager.getConnection(dbURL);
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            pstmt.setString(1, proName);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()){
+                    product= makeProObjFromDbRecord(rs);
+                    System.out.println("Product " + proName + " found.");
+                }
+                else{
+                    System.out.println("Product " + proName + " not found.");
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return product;
+    }*/
+
     //helper method
     //search  by product name, return a List of products or null
     private ArrayList<Product> searchByProName(String name) {

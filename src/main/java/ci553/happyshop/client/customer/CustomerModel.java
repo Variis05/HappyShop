@@ -2,6 +2,7 @@ package ci553.happyshop.client.customer;
 
 import ci553.happyshop.catalogue.Order;
 import ci553.happyshop.catalogue.Product;
+import ci553.happyshop.client.warehouse.WarehouseModel;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.utility.StorageLocation;
@@ -27,6 +28,7 @@ public class CustomerModel {
                                   //Benefits: Flexibility: Easily change the database implementation.
 
     private Product theProduct =null; // product found from search
+    private ArrayList<Product> productList = new ArrayList<>();
     private ArrayList<Product> trolley =  new ArrayList<>(); // a list of products in trolley
 
     // Four UI elements to be passed to CustomerView for display updates.
@@ -36,8 +38,9 @@ public class CustomerModel {
     private String displayTaReceipt = "";                                // Text area content showing receipt after checkout (Receipt Page)
 
     //SELECT productID, description, image, unitPrice,inStock quantity
-    void search() throws SQLException {
+/*    void search() throws SQLException {
         String productId = cusView.tfId.getText().trim();
+        String productName = cusView.tfName.getText().trim();
         if(!productId.isEmpty()){
             theProduct = databaseRW.searchByProductId(productId); //search database
             if(theProduct != null && theProduct.getStockQuantity()>0){
@@ -60,7 +63,37 @@ public class CustomerModel {
             displayLaSearchResult = "Please type ProductID";
             System.out.println("Please type ProductID.");
         }
+        if(!productName.isEmpty()){
+            theProduct = databaseRW.searchByProductName(productName);
+            if(theProduct != null && theProduct.getStockQuantity()>0){
+                double unitPrice = theProduct.getUnitPrice();
+                String description = theProduct.getProductDescription();
+                int stock = theProduct.getStockQuantity();
+
+                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", productId, description, unitPrice);
+                String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
+                displayLaSearchResult = baseInfo + quantityInfo;
+                System.out.println(displayLaSearchResult);
+            }
+            else{
+                theProduct=null;
+                displayLaSearchResult = "No Product was found called " + productName;
+                System.out.println("No Product was found called " + productName);
+            }
+        }
         updateView();
+    }*/
+
+    void doSearch() throws SQLException {
+        String keyword = cusView.tfSearchKeyword.getText().trim();
+        if (!keyword.equals("")) {
+            productList = databaseRW.searchProduct(keyword);
+        }
+        else{
+            productList.clear();
+            System.out.println("please type product ID or name to search");
+        }
+        updateView(WarehouseModel.UpdateForAction.BtnSearch);
     }
 
     void addToTrolley(){

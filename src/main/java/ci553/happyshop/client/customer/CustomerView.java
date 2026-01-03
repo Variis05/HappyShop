@@ -1,8 +1,10 @@
 package ci553.happyshop.client.customer;
 
+import ci553.happyshop.catalogue.Product;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import ci553.happyshop.utility.WindowBounds;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -28,6 +30,12 @@ import java.sql.SQLException;
 
 public class CustomerView  {
     public CustomerController cusController;
+
+    //some elements in searchPage
+    TextField tfSearchKeyword; //user typing in it
+    private Label laSearchSummary; //eg. the lable shows "3 products found" after search
+    private ObservableList<Product> obeProductList; //observable product list
+    ListView<Product> obrLvProducts; //A ListView observes the product list
 
     private final int WIDTH = UIStyle.customerWinWidth;
     private final int HEIGHT = UIStyle.customerWinHeight;
@@ -76,7 +84,12 @@ public class CustomerView  {
     }
 
     private VBox createSearchPage() {
-        Label laPageTitle = new Label("Search by Product ID/Name");
+        Label laTitle = new Label("Search by product ID/Name");
+        laTitle.setStyle(UIStyle.labelTitleStyle);
+
+        tfSearchKeyword = new TextField();
+        tfSearchKeyword.setStyle(UIStyle.textFiledStyle);
+        /*Label laPageTitle = new Label("Search by Product ID/Name");
         laPageTitle.setStyle(UIStyle.labelTitleStyle);
 
         Label laId = new Label("ID:      ");
@@ -91,7 +104,7 @@ public class CustomerView  {
         tfName = new TextField();
         tfName.setPromptText("implement it if you want");
         tfName.setStyle(UIStyle.textFiledStyle);
-        HBox hbName = new HBox(10, laName, tfName);
+        HBox hbName = new HBox(10, laName, tfName);*/
 
         Label laPlaceHolder = new Label(  " ".repeat(15)); //create left-side spacing so that this HBox aligns with others in the layout.
         Button btnSearch = new Button("Search");
@@ -115,12 +128,15 @@ public class CustomerView  {
         HBox hbSearchResult = new HBox(5, ivProduct, lbProductInfo);
         hbSearchResult.setAlignment(Pos.CENTER_LEFT);
 
-        VBox vbSearchPage = new VBox(15, laPageTitle, hbId, hbName, hbBtns, hbSearchResult);
+        VBox vbSearchPage = new VBox(15, hbBtns, hbSearchResult);
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");
 
         return vbSearchPage;
+
+        //Button btnSearch = new Button("Search");
+        //btnSearch.setOnAction(this::buttonClicked);
     }
 
     private VBox CreateTrolleyPage() {

@@ -45,6 +45,13 @@ public interface DatabaseRW {
     Product searchByProductId(String productId) throws SQLException;
 
     /**
+     * searches for a product by its name
+     * @param productName
+     * @return
+     */
+    Product searchByProductName(String productName) throws SQLException;
+
+    /**
      * Attempts to purchase (reduce stocks of) the given list of products.
      * Behavior:
      * - If all requested quantities are available, stocks are reduced and an empty list is returned.
