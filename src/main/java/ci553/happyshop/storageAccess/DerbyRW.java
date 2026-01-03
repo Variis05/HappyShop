@@ -69,29 +69,10 @@ public class DerbyRW implements DatabaseRW {
         return product;
     }
 
-    //search by product name, return a product of null
-    /*public Product searchByProductName(String proName) throws SQLException {
-        Product product = null;
-        String query = "SELECT * FROM ProductTable WHERE productName = ?";
-
-        try (Connection conn = DriverManager.getConnection(dbURL);
-             PreparedStatement pstmt = conn.prepareStatement(query)) {
-            pstmt.setString(1, proName);
-
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()){
-                    product= makeProObjFromDbRecord(rs);
-                    System.out.println("Product " + proName + " found.");
-                }
-                else{
-                    System.out.println("Product " + proName + " not found.");
-                }
-            }
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
-        return product;
-    }*/
+    @Override
+    public Product searchByProductName(String productName) throws SQLException {
+        return null;
+    }
 
     //helper method
     //search  by product name, return a List of products or null
@@ -278,7 +259,7 @@ public class DerbyRW implements DatabaseRW {
         }
     }
 
-//warehouse delete an existing product
+    //warehouse delete an existing product
     public void deleteProduct(String proId) throws SQLException {
         lock.lock();
         String selectSql = "SELECT * FROM ProductTable WHERE productID = ?";
@@ -319,7 +300,7 @@ public class DerbyRW implements DatabaseRW {
     //warehouse tries to add a new prodcut, id must be unique
     public boolean isProIdAvailable(String proId) throws SQLException {
         String query = "SELECT COUNT(*) FROM ProductTable WHERE productID = ?";
-                             //the count of records that match the given proId.
+        //the count of records that match the given proId.
         try (Connection conn = DriverManager.getConnection(dbURL);
              PreparedStatement stmt = conn.prepareStatement(query)) {
             stmt.setString(1, proId);
@@ -343,8 +324,8 @@ public class DerbyRW implements DatabaseRW {
         String insertSql = "INSERT INTO ProductTable VALUES(?, ?, ?, ?, ?)";
         String selectSql = "SELECT * FROM ProductTable WHERE productID = ?";
         try (Connection conn = DriverManager.getConnection(dbURL);
-        PreparedStatement insertStmt = conn.prepareStatement(insertSql);
-        PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
+             PreparedStatement insertStmt = conn.prepareStatement(insertSql);
+             PreparedStatement selectStmt = conn.prepareStatement(selectSql)) {
             conn.setAutoCommit(true); // Set auto-commit to true immediately
             insertStmt.setString(1, id);
             insertStmt.setString(2, des);

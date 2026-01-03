@@ -37,6 +37,8 @@ public class CustomerModel {
     private String displayTaTrolley = "";                                // Text area content showing current trolley items (Trolley Page)
     private String displayTaReceipt = "";                                // Text area content showing receipt after checkout (Receipt Page)
 
+
+
     //SELECT productID, description, image, unitPrice,inStock quantity
 /*    void search() throws SQLException {
         String productId = cusView.tfId.getText().trim();
@@ -93,7 +95,7 @@ public class CustomerModel {
             productList.clear();
             System.out.println("please type product ID or name to search");
         }
-        updateView(WarehouseModel.UpdateForAction.BtnSearch);
+        updateView();
     }
 
     void addToTrolley(){

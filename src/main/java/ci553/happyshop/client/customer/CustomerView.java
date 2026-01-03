@@ -1,10 +1,8 @@
 package ci553.happyshop.client.customer;
 
-import ci553.happyshop.catalogue.Product;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import ci553.happyshop.utility.WindowBounds;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -31,12 +29,6 @@ import java.sql.SQLException;
 public class CustomerView  {
     public CustomerController cusController;
 
-    //some elements in searchPage
-    TextField tfSearchKeyword; //user typing in it
-    private Label laSearchSummary; //eg. the lable shows "3 products found" after search
-    private ObservableList<Product> obeProductList; //observable product list
-    ListView<Product> obrLvProducts; //A ListView observes the product list
-
     private final int WIDTH = UIStyle.customerWinWidth;
     private final int HEIGHT = UIStyle.customerWinHeight;
     private final int COLUMN_WIDTH = WIDTH / 2 - 10;
@@ -47,6 +39,7 @@ public class CustomerView  {
 
     TextField tfId; //for user input on the search page. Made accessible so it can be accessed or modified by CustomerModel
     TextField tfName; //for user input on the search page. Made accessible so it can be accessed by CustomerModel
+    TextField tfSearchKeyword;
 
     //four controllers needs updating when program going on
     private ImageView ivProduct; //image area in searchPage
@@ -84,27 +77,15 @@ public class CustomerView  {
     }
 
     private VBox createSearchPage() {
-        Label laTitle = new Label("Search by product ID/Name");
-        laTitle.setStyle(UIStyle.labelTitleStyle);
-
-        tfSearchKeyword = new TextField();
-        tfSearchKeyword.setStyle(UIStyle.textFiledStyle);
-        /*Label laPageTitle = new Label("Search by Product ID/Name");
+        Label laPageTitle = new Label("Search by Product ID/Name");
         laPageTitle.setStyle(UIStyle.labelTitleStyle);
 
-        Label laId = new Label("ID:      ");
-        laId.setStyle(UIStyle.labelStyle);
-        tfId = new TextField();
-        tfId.setPromptText("eg. 0001");
-        tfId.setStyle(UIStyle.textFiledStyle);
-        HBox hbId = new HBox(10, laId, tfId);
-
-        Label laName = new Label("Name:");
-        laName.setStyle(UIStyle.labelStyle);
-        tfName = new TextField();
-        tfName.setPromptText("implement it if you want");
-        tfName.setStyle(UIStyle.textFiledStyle);
-        HBox hbName = new HBox(10, laName, tfName);*/
+        Label laKeyword = new Label("Search");
+        laKeyword.setStyle(UIStyle.labelStyle);
+        tfSearchKeyword = new TextField();
+        tfSearchKeyword.setPromptText("e.g. 0001");
+        tfSearchKeyword.setStyle(UIStyle.textFiledStyle);
+        HBox hbKeyword = new HBox(10, laKeyword, tfSearchKeyword);
 
         Label laPlaceHolder = new Label(  " ".repeat(15)); //create left-side spacing so that this HBox aligns with others in the layout.
         Button btnSearch = new Button("Search");
@@ -113,7 +94,7 @@ public class CustomerView  {
         Button btnAddToTrolley = new Button("Add to Trolley");
         btnAddToTrolley.setStyle(UIStyle.buttonStyle);
         btnAddToTrolley.setOnAction(this::buttonClicked);
-        HBox hbBtns = new HBox(10, laPlaceHolder,btnSearch, btnAddToTrolley);
+        HBox hbBtns = new HBox(10, btnSearch, btnAddToTrolley);
 
         ivProduct = new ImageView("imageHolder.jpg");
         ivProduct.setFitHeight(60);
@@ -128,15 +109,12 @@ public class CustomerView  {
         HBox hbSearchResult = new HBox(5, ivProduct, lbProductInfo);
         hbSearchResult.setAlignment(Pos.CENTER_LEFT);
 
-        VBox vbSearchPage = new VBox(15, hbBtns, hbSearchResult);
+        VBox vbSearchPage = new VBox(15, laPageTitle, hbKeyword, hbBtns, hbSearchResult);
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");
 
         return vbSearchPage;
-
-        //Button btnSearch = new Button("Search");
-        //btnSearch.setOnAction(this::buttonClicked);
     }
 
     private VBox CreateTrolleyPage() {
@@ -229,6 +207,6 @@ public class CustomerView  {
 
     WindowBounds getWindowBounds() {
         return new WindowBounds(viewWindow.getX(), viewWindow.getY(),
-                  viewWindow.getWidth(), viewWindow.getHeight());
+                viewWindow.getWidth(), viewWindow.getHeight());
     }
 }
