@@ -44,7 +44,7 @@ public class CustomerView  {
     TextField tfSearchKeyword;
     private Label laSearchSummary; //eg. the lable shows "3 products found" after search
     private ObservableList<Product> obeProductList; //observable product list
-    ListView<Product> obrLvProducts; //A ListView observes the product list
+    ListView<Product> obrLvProduct; //A ListView observes the product list
 
     //four controllers needs updating when program going on
     private ImageView ivProduct; //image area in searchPage
@@ -114,8 +114,16 @@ public class CustomerView  {
         HBox hbSearchResult = new HBox(5, ivProduct, lbProductInfo);
         hbSearchResult.setAlignment(Pos.CENTER_LEFT);
 
+        obeProductList = FXCollections.observableArrayList();
+        obrLvProduct = new ListView<>(obeProductList);
+        obrLvProduct.setPrefHeight(HEIGHT - 100);
+        obrLvProduct.setFixedCellSize(50);
+        obrLvProduct.setStyle(UIStyle.listViewStyle);
 
-        VBox vbSearchPage = new VBox(15, laPageTitle, hbKeyword, hbBtns, hbSearchResult);
+        VBox vbSearchResults = new VBox(5, hbBtns, obrLvProduct);
+
+
+        VBox vbSearchPage = new VBox(15, laPageTitle, hbKeyword, hbBtns, vbSearchResults);
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
         vbSearchPage.setAlignment(Pos.TOP_CENTER);
         vbSearchPage.setStyle("-fx-padding: 15px;");
