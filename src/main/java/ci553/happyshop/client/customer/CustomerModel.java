@@ -40,53 +40,34 @@ public class CustomerModel {
 
 
     //SELECT productID, description, image, unitPrice,inStock quantity
-/*    void search() throws SQLException {
-        String productId = cusView.tfId.getText().trim();
-        String productName = cusView.tfName.getText().trim();
-        if(!productId.isEmpty()){
-            theProduct = databaseRW.searchByProductId(productId); //search database
-            if(theProduct != null && theProduct.getStockQuantity()>0){
+    /*void doSearch() throws SQLException {
+        String keyword = cusView.tfSearchKeyword.getText().trim();
+        if(!keyword.isEmpty()){
+            p = databaseRW.searchProduct(keyword); //search database
+            if(productList != null && theProduct.getStockQuantity()>0){
                 double unitPrice = theProduct.getUnitPrice();
                 String description = theProduct.getProductDescription();
                 int stock = theProduct.getStockQuantity();
 
-                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", productId, description, unitPrice);
+                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", keyword, description, unitPrice);
                 String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
                 displayLaSearchResult = baseInfo + quantityInfo;
                 System.out.println(displayLaSearchResult);
             }
             else{
                 theProduct=null;
-                displayLaSearchResult = "No Product was found with ID " + productId;
-                System.out.println("No Product was found with ID " + productId);
+                displayLaSearchResult = "No Product was found with ID " + keyword;
+                System.out.println("No Product was found with ID " + keyword);
             }
         }else{
             theProduct=null;
             displayLaSearchResult = "Please type ProductID";
             System.out.println("Please type ProductID.");
         }
-        if(!productName.isEmpty()){
-            theProduct = databaseRW.searchByProductName(productName);
-            if(theProduct != null && theProduct.getStockQuantity()>0){
-                double unitPrice = theProduct.getUnitPrice();
-                String description = theProduct.getProductDescription();
-                int stock = theProduct.getStockQuantity();
-
-                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", productId, description, unitPrice);
-                String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
-                displayLaSearchResult = baseInfo + quantityInfo;
-                System.out.println(displayLaSearchResult);
-            }
-            else{
-                theProduct=null;
-                displayLaSearchResult = "No Product was found called " + productName;
-                System.out.println("No Product was found called " + productName);
-            }
-        }
         updateView();
     }*/
 
-    void doSearch() throws SQLException {
+    void search() throws SQLException {
         String keyword = cusView.tfSearchKeyword.getText().trim();
         if (!keyword.equals("")) {
             productList = databaseRW.searchProduct(keyword);
@@ -97,6 +78,7 @@ public class CustomerModel {
         }
         updateView();
     }
+
 
     void addToTrolley(){
         if(theProduct!= null){
