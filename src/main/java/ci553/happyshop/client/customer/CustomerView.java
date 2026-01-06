@@ -1,6 +1,7 @@
 package ci553.happyshop.client.customer;
 
 import ci553.happyshop.catalogue.Product;
+import ci553.happyshop.utility.StorageLocation;
 import ci553.happyshop.utility.UIStyle;
 import ci553.happyshop.utility.WinPosManager;
 import ci553.happyshop.utility.WindowBounds;
@@ -19,7 +20,10 @@ import javafx.scene.shape.Line;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 /**
  * The CustomerView is separated into two sections by a line :
@@ -105,7 +109,7 @@ public class CustomerView  {
         ivProduct.setFitHeight(60);
         ivProduct.setFitWidth(60);
         ivProduct.setPreserveRatio(true); // Image keeps its original shape and fits inside 60×60
-        ivProduct.setSmooth(true); //make it smooth and nice-looking
+        ivProduct.setSmooth(true); //make it smooth and nice-looking*/
 
         lbProductInfo = new Label("Thank you for shopping with us.");
         lbProductInfo.setWrapText(true);
@@ -120,8 +124,40 @@ public class CustomerView  {
         obrLvProduct.setFixedCellSize(50);
         obrLvProduct.setStyle(UIStyle.listViewStyle);
 
-        VBox vbSearchResults = new VBox(5, hbBtns, obrLvProduct);
 
+
+        obrLvProduct.setCellFactory(param -> new ListCell<Product>() {
+            @Override
+            protected void updateItem(Product product, boolean empty) {
+                super.updateItem(product, empty);
+
+                if (empty || product == null) {
+                    setGraphic(null);
+                    System.out.println("setCellFactory - empty item");
+                } else {
+                    String imageName = product.getProductImageName();
+                    String relativeImageUrl = StorageLocation.imageFolder + imageName;
+                    Path imageFullPath = Paths.get(relativeImageUrl).toAbsolutePath();
+                    String imageFullUri = imageFullPath.toUri().toString();
+
+                    ImageView ivProd;
+                    try{
+                        ivProd = new ImageView(new Image(imageFullUri, 50, 50, true, true));
+                    } catch(Exception e){
+                        ivProd = new ImageView(new Image("imageHolder.jpg", 50, 50, true, true));
+                    }
+
+                    Label laProdToString = new Label(product.toString());
+                    HBox hbox = new HBox(10, ivProd, laProdToString);
+                    setGraphic(hbox);
+                }
+
+            }
+        });
+
+
+
+        VBox vbSearchResults = new VBox(5, hbBtns, obrLvProduct);
 
         VBox vbSearchPage = new VBox(15, laPageTitle, hbKeyword, hbBtns, vbSearchResults);
         vbSearchPage.setPrefWidth(COLUMN_WIDTH);
@@ -217,6 +253,15 @@ public class CustomerView  {
         if (lastIndex >= 0) {
             hbRoot.getChildren().set(lastIndex, pageToShow);
         }
+    }
+
+    void updateObservableProductList(ArrayList<Product> productList) {
+        int prodCounter = productList.size();
+        System.out.println(prodCounter);
+        laSearchSummary.setText(prodCounter + " products found");
+        laSearchSummary.setVisible(true);
+        obeProductList.clear();
+        obeProductList.addAll(productList);
     }
 
     WindowBounds getWindowBounds() {

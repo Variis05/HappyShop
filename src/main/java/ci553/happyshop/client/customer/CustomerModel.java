@@ -2,11 +2,12 @@ package ci553.happyshop.client.customer;
 
 import ci553.happyshop.catalogue.Order;
 import ci553.happyshop.catalogue.Product;
-import ci553.happyshop.client.warehouse.WarehouseModel;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.utility.StorageLocation;
 import ci553.happyshop.utility.ProductListFormatter;
+import javafx.collections.ObservableList;
+import javafx.scene.control.Label;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -30,12 +31,34 @@ public class CustomerModel {
     private Product theProduct =null; // product found from search
     private ArrayList<Product> productList = new ArrayList<>();
     private ArrayList<Product> trolley =  new ArrayList<>(); // a list of products in trolley
+    private Label laSearchSummary; //eg. the lable shows "3 products found" after search
+    private ObservableList<Product> obeProductList;
+
 
     // Four UI elements to be passed to CustomerView for display updates.
     private String imageName = "imageHolder.jpg";                // Image to show in product preview (Search Page)
     private String displayLaSearchResult = "No Product was searched yet"; // Label showing search result message (Search Page)
     private String displayTaTrolley = "";                                // Text area content showing current trolley items (Trolley Page)
     private String displayTaReceipt = "";                                // Text area content showing receipt after checkout (Receipt Page)
+
+    private enum UpdateForAction{
+        //actions in Search Page
+        btnSearch,  //actually its updating the Observable ProductList
+        BtnEdit,
+        BtnDelete,
+
+        //actions in Editing an existing product page
+        BtnChangeStockBy, // Refers to both "+" and "−" buttons for changing stock
+        BtnSummitEdit,
+        BtnCancelEdit,
+
+        // actions in Adding a new product to stock page
+        BtnCancelNew,
+        BtnSummitNew,
+
+        //show user input error message in alertSimulator
+        ShowInputErrorMsg
+    }
 
 
 
@@ -69,7 +92,7 @@ public class CustomerModel {
 
     void search() throws SQLException {
         String keyword = cusView.tfSearchKeyword.getText().trim();
-        if (!keyword.equals("")) {
+        if (!keyword.isEmpty()) {
             productList = databaseRW.searchProduct(keyword);
         }
         else{
@@ -205,7 +228,8 @@ public class CustomerModel {
             // Get the full absolute path to the image
             Path imageFullPath = Paths.get(relativeImageUrl).toAbsolutePath();
             imageName = imageFullPath.toUri().toString(); //get the image full Uri then convert to String
-            System.out.println("Image absolute path: " + imageFullPath); // Debugging to ensure path is correct
+            System.out.println("Image absolute path: " + imageFullPath); // Debugging to ensure path is correct*/
+            //cusView.updateObservableProductList(productList);
         }
         else{
             imageName = "imageHolder.jpg";
