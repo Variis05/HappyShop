@@ -40,7 +40,43 @@ public class CustomerModel {
     void search() throws SQLException {
         String productId = cusView.tfId.getText().trim();
         String productName = cusView.tfName.getText().trim();
-        if(!productId.isEmpty()){
+
+        //search including name
+        if (productId.isEmpty() && (productName.isEmpty())) {
+            theProduct = null;
+            displayLaSearchResult = "Enter Product ID or Name.";
+            System.out.println(displayLaSearchResult);
+            return;
+        }
+
+        if (!productId.isEmpty() && !productName.isEmpty()){
+            theProduct = databaseRW.searchByProductId(productId);
+            if (theProduct == null){
+                theProduct = databaseRW.searchProduct(productName).getFirst();
+            }
+        } else if (!productId.isEmpty()) {
+            theProduct = databaseRW.searchByProductId(productId);
+        } else {
+            theProduct = databaseRW.searchProduct(productName).getFirst();
+        }
+
+        // show result
+        if(theProduct != null && theProduct.getStockQuantity() > 0){
+            double unitPrice = theProduct.getUnitPrice();
+            String description = theProduct.getProductDescription();
+            int stock = theProduct.getStockQuantity();
+
+            String baseInfo = String.format("Product ID: %S\n%s, \nPrice: £%.2f", theProduct.getProductId(), description, unitPrice);
+            String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
+            displayLaSearchResult = baseInfo + quantityInfo;
+            System.out.println(displayLaSearchResult); //testing purposes
+        } else {
+            displayLaSearchResult = "No Product was found with that Name or ID.";
+            System.out.println(displayLaSearchResult); //testing purposes
+        }
+        updateView();
+
+        /*if(!productId.isEmpty()){
             theProduct = databaseRW.searchByProductId(productId); //search database
             if(theProduct != null && theProduct.getStockQuantity()>0){
                 double unitPrice = theProduct.getUnitPrice();
@@ -57,14 +93,14 @@ public class CustomerModel {
                 displayLaSearchResult = "No Product was found with ID " + productId;
                 System.out.println("No Product was found with ID " + productId);
             }
-        } else if (!productName.isEmpty()) {
+        /*} else if (!productName.isEmpty()) {
             theProduct = databaseRW.searchByProductId(productName);
         } else{
             theProduct=null;
             displayLaSearchResult = "Please type ProductID";
             System.out.println("Please type ProductID.");
         }
-        updateView();
+        updateView();*/
     }
 
     void addToTrolley(){
